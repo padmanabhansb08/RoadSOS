@@ -541,19 +541,19 @@ abstract class AppLocalizations {
   /// No description provided for @nearbySosSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Community SOS'**
+  /// **'Nearby SOS'**
   String get nearbySosSectionTitle;
 
   /// No description provided for @nearbySosToggleTitle.
   ///
   /// In en, this message translates to:
-  /// **'Community SOS push alerts'**
+  /// **'Nearby SOS push alerts'**
   String get nearbySosToggleTitle;
 
   /// No description provided for @nearbySosToggleSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Firebase Cloud Messaging — broadcasts (not geofenced) when someone may need help'**
+  /// **'Firebase Cloud Messaging — notify me when someone nearby needs help'**
   String get nearbySosToggleSubtitle;
 
   /// No description provided for @nearbySosLearnProtection.
@@ -589,7 +589,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpEtaPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'HELP DISPATCHED'**
+  /// **'No ETA available'**
   String get helpEtaPlaceholder;
 
   /// No description provided for @talkButton.

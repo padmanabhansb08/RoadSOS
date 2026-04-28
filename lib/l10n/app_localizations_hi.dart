@@ -238,14 +238,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get goodSamaritanContinue => 'समझ गया';
 
   @override
-  String get nearbySosSectionTitle => 'Community SOS';
+  String get nearbySosSectionTitle => 'आसपास SOS';
 
   @override
-  String get nearbySosToggleTitle => 'Community SOS push alerts';
+  String get nearbySosToggleTitle => 'आसपास SOS पुश अलर्ट';
 
   @override
   String get nearbySosToggleSubtitle =>
-      'Firebase Cloud Messaging — broadcasts (not geofenced) when someone may need help';
+      'फायरबेस — जब पास में किसी को मदद चाहिए तो सूचना';
 
   @override
   String get nearbySosLearnProtection => 'गुड सेमेरिटन सुरक्षा';
@@ -264,7 +264,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sceneIntelligenceTitle => 'SCENE INTELLIGENCE';
 
   @override
-  String get helpEtaPlaceholder => 'HELP DISPATCHED';
+  String get helpEtaPlaceholder => 'No ETA available';
 
   @override
   String get talkButton => 'TALK';
