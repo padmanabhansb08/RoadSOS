@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/emergency_orchestrator.dart';
-import '../services/voice_assistant_service.dart';
 
 /// SOSSideEffectObserver: Handles platform side-effects (TTS, Haptics) 
 /// based on SOS state changes. Decouples UI logic from services.
@@ -24,8 +23,9 @@ class SOSSideEffectObserver extends ConsumerWidget {
     switch (phase) {
       case SOSPhase.active:
         HapticFeedback.heavyImpact();
+        // Avoid false reassurance in a safety-critical path: we cannot prove "help is on the way".
         ref.read(voiceAssistantServiceProvider).speak(
-          'SOS is live. Help is on the way. Your location and medical profile are being broadcasted.'
+          'SOS is live. Review dispatch status on screen. If needed, dial emergency services now.',
         );
         break;
       case SOSPhase.triaging:

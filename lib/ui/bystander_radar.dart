@@ -93,7 +93,7 @@ class _BystanderRadarState extends ConsumerState<BystanderRadar>
         Positioned(
           left: x,
           top: y,
-          child: const _IncidentDot(),
+          child: _IncidentDot(),
         ),
       );
     }

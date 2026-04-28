@@ -12,7 +12,6 @@ import 'services/emergency_orchestrator.dart';
 import 'services/map_tile_cache.dart';
 import 'services/mesh_network_service.dart';
 import 'services/app_locale_controller.dart';
-import 'services/voice_assistant_service.dart';
 import 'ui/dashboard.dart';
 import 'ui/consent_screen.dart';
 import 'ui/onboarding_gate.dart';

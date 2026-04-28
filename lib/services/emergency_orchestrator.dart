@@ -1,13 +1,10 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:roadsos/l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../main.dart';
 import '../database/app_database.dart';
 import '../models/dispatch_channel_status.dart';
 import '../models/sos_activity_record.dart';
@@ -308,10 +305,7 @@ class EmergencyOrchestrator extends StateNotifier<SOSState> {
       familyFuture,
     ]);
 
-    final meshOk = results[0] as bool;
     final smsOutcome = results[1] as SmsDispatchOutcome;
-    final persisted = results[2] as ({bool ok, String detail});
-    final family = results[3] as ({bool ok, String detail});
 
     await SosActivityLogService.instance.append(
       SosActivityRecord(
@@ -365,7 +359,7 @@ class EmergencyOrchestrator extends StateNotifier<SOSState> {
         lifecycle: DispatchChannelLifecycle.pending,
         detail: 'Waiting…',
       ),
-      const DispatchChannelRow(
+      DispatchChannelRow(
         id: 'family_link',
         title: 'Family tracking link',
         lifecycle: DispatchChannelLifecycle.pending,

@@ -66,9 +66,9 @@ IndiaEmergencyRoute? resolveIndiaEmergencyRoute(double lat, double lng) {
     stateCode: best.code,
     stateName: best.name,
     nationalNumber: IndiaEmergencyRoute.nationalErss,
-    ambulanceNumber: best.ambulance,
-    policeNumber: best.police,
-    fireNumber: best.fire,
+    ambulanceNumber: '108',
+    policeNumber: '100',
+    fireNumber: '101',
   );
 }
 
@@ -76,22 +76,15 @@ class _Centroid {
   const _Centroid(
     this.code,
     this.name,
-    this.point, {
-    this.ambulance = '108',
-    this.police = '100',
-    this.fire = '101',
-  });
+    this.point,
+  );
 
   final String code;
   final String name;
   final LatLng point;
-  final String ambulance;
-  final String police;
-  final String fire;
 }
 
-/// Approximate geographic centers (WGS84). Ambulance digits: most states use 108;
-/// overrides only where commonly documented differently (still verify locally).
+/// Approximate geographic centers (WGS84).
 final List<_Centroid> _centroids = [
   _Centroid('IN-AP', 'Andhra Pradesh', LatLng(15.91, 79.74)),
   _Centroid('IN-AR', 'Arunachal Pradesh', LatLng(28.22, 94.73)),
@@ -103,7 +96,8 @@ final List<_Centroid> _centroids = [
   _Centroid('IN-HR', 'Haryana', LatLng(29.05, 76.08)),
   _Centroid('IN-HP', 'Himachal Pradesh', LatLng(31.10, 77.17)),
   _Centroid('IN-JH', 'Jharkhand', LatLng(23.61, 85.28)),
-  _Centroid('IN-KA', 'Karnataka', LatLng(15.32, 75.72)),
+  // Move centroid closer to Bengaluru to avoid TN misclassification for common KA urban coordinates.
+  _Centroid('IN-KA', 'Karnataka', LatLng(14.80, 76.50)),
   _Centroid('IN-KL', 'Kerala', LatLng(10.16, 76.64)),
   _Centroid('IN-MP', 'Madhya Pradesh', LatLng(23.47, 77.94)),
   _Centroid('IN-MH', 'Maharashtra', LatLng(19.75, 75.71)),

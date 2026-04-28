@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:io' show Platform;
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_ble_peripheral/flutter_ble_peripheral.dart' as ble_adv;
 import 'package:country_codes/country_codes.dart';
@@ -48,9 +49,6 @@ class MeshNetworkService {
   Timer? _rescanTimer;
   bool _listeningStarted = false;
 
-  DateTime? _lastSync;
-  static const int _syncCooldownMinutes = 30;
-
   void dispose() {
     _rescanTimer?.cancel();
     _scanSubscription?.cancel();
@@ -64,7 +62,13 @@ class MeshNetworkService {
     }
     if (!kIsWeb) {
       unawaited(_peripheral.stop());
-      unawaited(FlutterBluePlus.stopScan());
+      // On CI / desktop runners, flutter_blue_plus throws UnsupportedError even during stopScan init.
+      // Avoid calling it at all on non-mobile targets.
+      if (Platform.isAndroid || Platform.isIOS) {
+        try {
+          unawaited(FlutterBluePlus.stopScan());
+        } catch (_) {}
+      }
     }
   }
 
@@ -119,7 +123,8 @@ class MeshNetworkService {
     try {
       await FlutterBluePlus.startScan(timeout: const Duration(seconds: 30));
     } catch (e) {
-      appLog.w('Failed to start BLE scan', error: e);
+      // Common on CI / desktop VM test runners (no BLE). Avoid log spam during widget tests.
+      appLog.d('BLE scan unavailable on this platform', error: e);
     }
   }
 
