@@ -174,12 +174,13 @@ class RoadSosAssistantService extends StateNotifier<AssistantState> {
         },
       );
       final data = res.data;
-      if (data is Map && data['text'] is String) return (data['text'] as String).trim();
-      return null;
+      if (data is Map && data['text'] is String) {
+        return (data['text'] as String).trim();
+      }
     } catch (e, st) {
       appLog.d('Assistant edge generate failed', error: e, stackTrace: st);
-      return null;
     }
+    return null;
   }
 
   /// Detect scene context from user input
